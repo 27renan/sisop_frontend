@@ -32,7 +32,6 @@ export class DialogNewSenhaComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('ID do usuário recebido no diálogo:', this.data.id);
     // Cria o fromulario para alterar a senha
     this.updateSenhaForm = this.fb.group({
       id: this.fb.control(this.data.id),

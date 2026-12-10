@@ -47,7 +47,6 @@ export class LoginComponent implements OnInit {
     private toast: ToastrService,
     private service: AuthService,
     private router: Router,
-    private appCookieService: AppCookieService,
     private detailsService: DetailsService,
     private loadingService: LoadingService,
   ) {}
