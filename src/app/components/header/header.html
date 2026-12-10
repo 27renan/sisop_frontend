@@ -31,14 +31,9 @@
 
 <!-- MENU DO USUÁRIO -->
 <mat-menu #menuUsuario="matMenu" class="user-menu">
-  <button mat-menu-item>
+  <button mat-menu-item (click)="goToPerfil()">
     <mat-icon>person_outline</mat-icon>
     <span>Perfil</span>
-  </button>
-
-  <button mat-menu-item>
-    <mat-icon>settings</mat-icon>
-    <span>Configurações</span>
   </button>
 
   <mat-divider></mat-divider>

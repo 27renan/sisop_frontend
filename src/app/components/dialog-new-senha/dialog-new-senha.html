@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>
+  <strong>Alterar senha</strong>
+</h2>
+
+<mat-dialog-content>
+  <form class="form" [formGroup]="updateSenhaForm" (ngSubmit)="salvarNovaSenha()">
+    <!--Senha Atual-->
+    <div class="input">
+      <mat-label class="label">Senha Atual</mat-label>
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          type="password"
+          matInput
+          placeholder="Informe a senha atual"
+          formControlName="senhaAtual"
+        />
+        @if (updateSenhaForm.get('senhaAtual')?.hasError('required')) {
+          <mat-error>Senha atual é <strong>obrigatória</strong></mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!--Nova Senha-->
+    <div class="input">
+      <mat-label class="label">Nova Senha</mat-label>
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          type="password"
+          matInput
+          placeholder="Informe a nova senha"
+          formControlName="novaSenha"
+        />
+        @if (updateSenhaForm.get('novaSenha')?.hasError('required')) {
+          <mat-error>Nova senha é <strong>obrigatória</strong></mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!--Confirmar Nova Senha-->
+    <div class="input">
+      <mat-label class="label">Confirmar Nova Senha</mat-label>
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          type="password"
+          matInput
+          placeholder="Confirme a nova senha"
+          formControlName="confirmarNovaSenha"
+        />
+        @if (updateSenhaForm.get('confirmarNovaSenha')?.hasError('required')) {
+          <mat-error>Confirmação de senha é <strong>obrigatória</strong></mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancelar()">Cancelar</button>
+
+  <button mat-flat-button (click)="salvarNovaSenha()" [disabled]="!validaCampos()">
+    Confirmar
+  </button>
+</mat-dialog-actions>

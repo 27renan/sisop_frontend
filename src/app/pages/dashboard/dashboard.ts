@@ -1,19 +1,11 @@
-import { ChangeDetectorRef, Component, Input, OnInit, signal } from '@angular/core';
-
+import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header';
-import { DetailsService } from '../../service/details.service';
 import { NavComponent } from '../../components/nav/nav';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import {
-  NgApexchartsModule,
-  ApexAxisChartSeries,
-  ApexChart,
-  ApexXAxis,
-  ApexTitleSubtitle,
-} from 'ng-apexcharts';
+import { NgApexchartsModule } from 'ng-apexcharts';
 import { DashboardService } from '../../service/dasboard.service';
 import { Obra } from '../../models/obra';
 import { Terreno } from '../../models/terrenos';
@@ -226,13 +218,11 @@ export class DashboardComponent implements OnInit {
   };
 
   constructor(
-    private detailsService: DetailsService,
     private dashboardService: DashboardService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
-    //this.detailsUser();
     this.dashboardObras();
     this.dashboardTerrenos();
     this.dashboardBenfeitorias();
@@ -240,24 +230,6 @@ export class DashboardComponent implements OnInit {
 
   total() {
     this.totalPatrimonio = this.listBenfeitorias.length + this.listTerrenos.length;
-    console.log(this.totalPatrimonio);
-  }
-
-  /***************************Detalhes do usuario***********************************/
-  detailsUser() {
-    this.detailsService.detailsUser().subscribe({
-      next: (usuario) => {
-        //localStorage.setItem('usuarioNome', usuario.nome);
-        //localStorage.setItem('usuarioOM', usuario.unidade.sigla);
-        //this.nomeUsuario = usuario.nome;
-        //this.omUsuario = usuario.unidade.sigla;
-        localStorage.setItem('role', usuario.role);
-        this.cdr.detectChanges();
-      },
-      error: (error) => {
-        console.error('Error fetching user details:', error);
-      },
-    });
   }
 
   /***************************Dashboard Obras***********************************/
@@ -276,7 +248,7 @@ export class DashboardComponent implements OnInit {
 
   carregarGraficoObraPorStatus(obras: Obra[]) {
     this.listObras = obras;
-    const status = ['Em andamento', 'Concluída', 'Planejada', 'Paralisada', 'Cancelada'];
+    const status = ['Execucao', 'Concluida', 'Planejada', 'Paralisada', 'Cancelada'];
     const quantidade = status.map((item) => obras.filter((obra) => obra.status === item).length);
     this.chartObras = { ...this.chartObras, series: quantidade, labels: status };
   }

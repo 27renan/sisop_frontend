@@ -5,6 +5,7 @@ import { DialogData } from '../../models/dialog';
 
 @Component({
   selector: 'app-dialog',
+  standalone: true,
   imports: [MatDialogModule, MatButtonModule],
   templateUrl: './dialog.html',
   styleUrl: './dialog.css',

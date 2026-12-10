@@ -1,0 +1,159 @@
+<section class="page">
+  <app-header> </app-header>
+
+  <mat-drawer-container class="drawer-container" autosize>
+    <mat-drawer #drawer class="sidenav" mode="over">
+      <app-nav></app-nav>
+    </mat-drawer>
+
+    <div class="content">
+      <div class="title-page">
+        <button type="button" mat-icon-button (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      </div>
+
+      <!-- conteúdo da page -->
+      <mat-card class="card">
+        <mat-card-content>
+          <div class="profile-page">
+            <div class="page-heading">
+              <mat-icon>person</mat-icon>
+              <div>
+                <h1>Meu Perfil</h1>
+                <p>Visualize e edite suas informações pessoais.</p>
+              </div>
+            </div>
+
+            <section class="profile-card">
+              <!-- Resumo do usuário -->
+              <aside class="profile-summary">
+                <div class="avatar">
+                  <mat-icon>person</mat-icon>
+                </div>
+
+                <h2>{{ usuario?.nome || 'Nome do usuário' }}</h2>
+                <span class="username"> {{ usuario?.email || 'usuario' }} </span>
+
+                <span class="status">
+                  <span class="status-dot"></span>
+                  Usuário ativo
+                </span>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-item">
+                  <mat-icon>mail_outline</mat-icon>
+                  <div>
+                    <span>E-mail</span>
+                    <p>{{ usuario?.email || 'Não informado' }}</p>
+                  </div>
+                </div>
+
+                <div class="summary-item">
+                  <mat-icon>calendar_today</mat-icon>
+                  <div>
+                    <span>Data de cadastro</span>
+                    <p>{{ usuario?.createdAt | date: 'dd/MM/yyyy' }}</p>
+                  </div>
+                </div>
+
+                <div class="summary-item">
+                  <mat-icon>shield</mat-icon>
+                  <div>
+                    <span>Perfil de acesso</span>
+                    <p>{{ usuario?.role || 'Usuário' }}</p>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Formulário -->
+              <div class="profile-form">
+                <div class="form-heading">
+                  <mat-icon>edit</mat-icon>
+                  <div>
+                    <h2>Editar informações</h2>
+                    <p>Atualize seus dados abaixo.</p>
+                  </div>
+                </div>
+
+                <form class="form" [formGroup]="userForm" (ngSubmit)="salvarAlteracoes()">
+                  <!--Nome-->
+                  <div class="input campo-grande-4-columns">
+                    <mat-label class="label">Nome</mat-label>
+                    <mat-form-field class="mat-form-field" appearance="outline">
+                      <input
+                        type="text"
+                        matInput
+                        placeholder="Informe o nome da obra"
+                        formControlName="nome"
+                      />
+                    </mat-form-field>
+                  </div>
+                  <!--Email-->
+                  <div class="input campo-grande-4-columns">
+                    <mat-label class="label">Email</mat-label>
+                    <mat-form-field class="mat-form-field" appearance="outline">
+                      <input
+                        type="email"
+                        matInput
+                        placeholder="Informe o email"
+                        formControlName="email"
+                      />
+                    </mat-form-field>
+                  </div>
+                  <!--Perfil de acesso-->
+                  <div class="input">
+                    <mat-label class="label">Perfil de acesso</mat-label>
+                    <mat-form-field class="mat-form-field" appearance="outline">
+                      <mat-select placeholder="Selecione o perfil de acesso" formControlName="role">
+                        <mat-option value="USER">Usuário</mat-option>
+                        <mat-option value="MANAGER">Administrador</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <!-- OM -->
+                  <div class="input campo-grande-3-columns">
+                    <mat-label class="label">OM</mat-label>
+                    <mat-form-field appearance="outline">
+                      <mat-select placeholder="Selecione a OM" formControlName="om">
+                        @for (unidade of unidades; track unidade.cd_unidade) {
+                          <mat-option [value]="unidade.cd_unidade">
+                            {{ unidade.nome }} - {{ unidade.sigla }}
+                          </mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </form>
+                <div class="form-actions">
+                  <button type="submit" class="save-button" (click)="salvarAlteracoes()">
+                    <mat-icon>save</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Segurança -->
+            <section class="security-card">
+              <div class="security-info">
+                <mat-icon>lock</mat-icon>
+                <div>
+                  <h2>Segurança</h2>
+                  <p>Mantenha sua conta segura. Em caso de suspeita, altere sua senha.</p>
+                </div>
+              </div>
+
+              <button type="button" class="password-button" (click)="alterarSenha()">
+                <mat-icon>vpn_key</mat-icon>
+                Alterar senha
+              </button>
+            </section>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-drawer-container>
+
+  <app-footer></app-footer>
+</section>

@@ -88,7 +88,8 @@ export class LoginComponent implements OnInit {
         this.detailsService.detailsUser().subscribe({
           next: (usuario) => {
             // Salva o usuário completo no cookie
-            this.appCookieService.salvarUsuario(usuario);
+            //this.appCookieService.salvarUsuario(usuario);
+
             this.toast.success('Login realizado com sucesso', 'Login', {
               timeOut: 7000,
             });

@@ -15,6 +15,7 @@ import { MatListModule } from '@angular/material/list';
 import { DetailsService } from '../../service/details.service';
 import { AppCookieService } from '../../service/cookie.service';
 import { LoadingService } from '../../service/loading.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -36,6 +37,7 @@ import { LoadingService } from '../../service/loading.service';
 export class HeaderComponent implements OnInit {
   nomeUsuario: string = '';
   omUsuario: string = '';
+  //private updateSub!: Subscription;
 
   constructor(
     private service: AuthService,
@@ -48,13 +50,15 @@ export class HeaderComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    const usuario = this.appCookieService.obterUsuario();
+    //  Carrega os dados na primeira vez que o Header abre
+    this.detailsUser();
 
-    if (usuario) {
-      this.nomeUsuario = usuario.nome;
-      this.omUsuario = usuario.unidade.sigla;
-      localStorage.setItem('role', usuario.role);
-    }
+    //  Fica escutando futuras notificações de atualização
+    this.detailsService.userUpdated.subscribe((atualizado) => {
+      if (atualizado) {
+        this.detailsUser(); // Busca os dados novos (nome e sigla da unidade)
+      }
+    });
   }
 
   /***************************Detalhes do usuario***********************************/
@@ -63,7 +67,8 @@ export class HeaderComponent implements OnInit {
       next: (usuario) => {
         this.nomeUsuario = usuario.nome;
         this.omUsuario = usuario.unidade.sigla;
-        localStorage.setItem('role', usuario.role);
+        sessionStorage.setItem('role', usuario.role);
+
         this.cdr.detectChanges();
       },
       error: (error) => {
@@ -72,6 +77,7 @@ export class HeaderComponent implements OnInit {
     });
   }
 
+  /***************************Logout do usuario***********************************/
   logout() {
     // Obtém o timestamp de início do carregamento e exibe o spinner
     const inicioLoading = this.loadingService.show();
@@ -83,5 +89,17 @@ export class HeaderComponent implements OnInit {
 
     // Oculta o spinner de carregamento
     this.loadingService.hide(inicioLoading);
+  }
+
+  /***************************Navega para a página de perfil***********************************/
+  goToPerfil() {
+    // Obtém o timestamp de início do carregamento e exibe o spinner
+    const inicioLoading = this.loadingService.show();
+
+    // Oculta o spinner de carregamento
+    this.loadingService.hide(inicioLoading);
+
+    // Navega para a página de perfil
+    this.router.navigate(['/perfil']);
   }
 }

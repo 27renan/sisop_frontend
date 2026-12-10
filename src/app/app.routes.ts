@@ -7,6 +7,7 @@ import { ListarObrasComponent } from './pages/listar-obras/listar-obras';
 import { VisualizarObraComponent } from './pages/visualizar-obra/visualizar-obra';
 import { HomeComponent } from './pages/home/home';
 import { EditObraComponent } from './pages/edit-obra/edit-obra';
+import { PerfilComponent } from './pages/perfil/perfil';
 
 export const routes: Routes = [
   {
@@ -47,6 +48,11 @@ export const routes: Routes = [
   {
     path: 'obra/editar/:id',
     component: EditObraComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'perfil',
+    component: PerfilComponent,
     canActivate: [authGuard],
   },
 

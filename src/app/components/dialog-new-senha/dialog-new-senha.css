@@ -1,0 +1,36 @@
+.label {
+  font-size: 14px;
+  color: black;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+/***************************CSS para estilizar input do angular ****************************************/
+::ng-deep .mdc-notched-outline__leading,
+::ng-deep .mdc-notched-outline__notch,
+::ng-deep .mdc-notched-outline__trailing {
+  border-color: #dddcdc !important;
+}
+
+::ng-deep .mdc-notched-outline__notch {
+  border-right: none !important;
+  border-left: none !important;
+}
+
+::ng-deep .mdc-notched-outline {
+  border-radius: 12px !important;
+}
+
+::ng-deep .mdc-notched-outline__leading {
+  border-radius: 12px 0 0 12px !important;
+}
+
+::ng-deep .mdc-notched-outline__trailing {
+  border-radius: 0 12px 12px 0 !important;
+}
